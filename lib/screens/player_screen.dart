@@ -84,7 +84,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final g = widget.game;
     return Scaffold(
       backgroundColor: Colors.black,
-      body: Stack(children: [
+      // Expand, so the game fills the screen. (A Stack takes its size from its unpositioned
+      // children: with the exit button unpositioned, the game shrank to the button's size.)
+      body: Stack(fit: StackFit.expand, children: [
         Positioned.fill(child: WebViewWidget(controller: _web)),
         if (_loading || _error != null)
           Positioned.fill(
@@ -114,17 +116,21 @@ class _PlayerScreenState extends State<PlayerScreen> {
             ),
           ),
         // Exit button, small and out of the way of the game's own controls.
-        SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(6),
-            child: Material(
-              color: const Color(0x66000000),
-              shape: const CircleBorder(),
-              child: IconButton(
-                tooltip: 'Exit game',
-                visualDensity: VisualDensity.compact,
-                icon: const Icon(Icons.close, color: Colors.white),
-                onPressed: () => Navigator.of(context).maybePop(),
+        Positioned(
+          left: 0,
+          top: 0,
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(6),
+              child: Material(
+                color: const Color(0x66000000),
+                shape: const CircleBorder(),
+                child: IconButton(
+                  tooltip: 'Exit game',
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.close, color: Colors.white),
+                  onPressed: () => Navigator.of(context).maybePop(),
+                ),
               ),
             ),
           ),

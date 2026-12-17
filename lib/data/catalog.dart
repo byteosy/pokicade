@@ -11,7 +11,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/material.dart' show Color, IconData, Icons;
 
-const siteName = 'Web Arkade';
+const siteName = 'Pokecade';
+const privacyPolicyUrl = 'https://webarkade.net/privacy_policy';
 const siteUrl = 'https://webarkade.net';
 const tagline = 'Free online games. No downloads, no login.';
 

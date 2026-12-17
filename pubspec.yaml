@@ -1,5 +1,5 @@
 name: webarkade
-description: "Web Arkade: free games from webarkade.net, on your phone."
+description: "Pokecade: free games from webarkade.net, on your phone."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -40,6 +40,7 @@ dependencies:
   share_plus: ^13.3.1
   webview_flutter_android: ^4.14.1
   webview_flutter_wkwebview: ^3.27.2
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

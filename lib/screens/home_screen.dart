@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../app_scope.dart';
 import '../data/catalog.dart';
@@ -62,6 +63,12 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 6),
             Text('${c.games.length} games to play. Nothing to install and no account to make. Pick one and press play.',
                 style: const TextStyle(color: Palette.muted, height: 1.4)),
+            const SizedBox(height: 10),
+            TextButton(
+              style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: Size.zero, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+              onPressed: () => launchUrl(Uri.parse(privacyPolicyUrl), mode: LaunchMode.externalApplication),
+              child: const Text('Privacy policy', style: TextStyle(decoration: TextDecoration.underline)),
+            ),
           ]),
         ),
       ]),
